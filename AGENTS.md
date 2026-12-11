@@ -42,11 +42,7 @@ This is a **personal homelab DevOps monorepo** containing:
 │       └── manifests/                 ← Raw Kubernetes manifests
 ├── terraform/
 │   └── proxmox-provision-ubuntu-k8s/  ← Proxmox VM provisioning (Terraform Cloud + Vault)
-├── docker/                            ← Docker Swarm stack definitions
-└── docs/
-    └── superpowers/
-        ├── specs/                     ← Design specs (date-prefixed, e.g. 2026-05-21-*)
-        └── plans/                     ← Implementation plans (date-prefixed)
+└── docker/                            ← Docker Swarm stack definitions
 ```
 
 ---
@@ -173,9 +169,9 @@ Bi-weekly UPS deep battery exercise simulation via **NUT (Network UPS Tools)**.
 
 ## Design Docs
 
-Specs and implementation plans are in:
-- `docs/superpowers/specs/` ← design specifications
-- `docs/superpowers/plans/`  ← implementation plans
+Specs and implementation plans are no longer stored in this repository. They live
+in Honcho (workspace `opencode`, peer `opencode-cli-devbox`) and are retrievable
+with the `honcho_chat` / `honcho_search` tools.
 
 Filenames are date-prefixed: `YYYY-MM-DD-<topic>.md`.
 
