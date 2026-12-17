@@ -6,7 +6,7 @@ metadata:
 spec:
   refreshInterval: 24h
   secretStoreRef:
-    name: vault-backend
+    name: infisical-backend
     kind: ClusterSecretStore
   target:
     name: alertmanager-telegram-secret
@@ -15,5 +15,4 @@ spec:
   data:
     - secretKey: bot_token
       remoteRef:
-        key: docker-secrets
-        property: common-telegram-bot-token
+        key: COMMON_TELEGRAM_BOT_TOKEN

@@ -6,7 +6,7 @@ metadata:
 spec:
   refreshInterval: 24h
   secretStoreRef:
-    name: vault-backend
+    name: infisical-backend
     kind: ClusterSecretStore
   target:
     name: operator-oauth
@@ -14,10 +14,8 @@ spec:
   data:
     - secretKey: client_id
       remoteRef:
-        key: docker-secrets
-        property: tailscale-oauth-client-id
+        key: TAILSCALE_OAUTH_CLIENT_ID
     - secretKey: client_secret
       remoteRef:
-        key: docker-secrets
-        property: tailscale-oauth-client-secret
+        key: TAILSCALE_OAUTH_CLIENT_SECRET
 
