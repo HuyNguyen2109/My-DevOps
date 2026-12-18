@@ -1,0 +1,33 @@
+services:
+  adguard:
+    image: adguard/adguardhome:v1.0.0
+    container_name: adguard
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Bangkok
+    ports:
+      # Public DNS (IPv4 only; no global IPv6 on talos-cloud-00)
+      - "${ADGUARD_PUBLIC_IP}:53:53/tcp"
+      - "${ADGUARD_PUBLIC_IP}:53:53/udp"
+      # DoH is public via Caddy on :443; direct :4443 stays tailnet-only
+      # Tailnet DNS, DoH and admin UI (not reachable from the internet)
+      - "${ADGUARD_TAILSCALE_IP}:53:53/tcp"
+      - "${ADGUARD_TAILSCALE_IP}:53:53/udp"
+      - "${ADGUARD_TAILSCALE_IP}:4443:4443/tcp"
+      - "${ADGUARD_TAILSCALE_IP}:3001:3000/tcp"
+    volumes:
+      - ./conf:/opt/adguardhome/conf
+      - ./work:/opt/adguardhome/work
+    networks:
+      - default
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+networks:
+  default:
+  proxy:
+    external: true
