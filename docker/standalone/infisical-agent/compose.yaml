@@ -1,0 +1,24 @@
+services:
+  infisical-agent:
+    image: infisical/cli:${INFISICAL_CLI_VERSION:-0.46.2}
+    container_name: infisical-agent
+    restart: unless-stopped
+    # The image runs as root; use the same UID/GID as pgbouncer so the
+    # 0600 private key it writes is readable by the pgbouncer service.
+    user: "70:70"
+    command:
+      - cert-manager
+      - agent
+      - --config
+      - /etc/infisical/agent-config.yaml
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "3"
+    volumes:
+      - ${AGENT_CONFIG_DIR}:/etc/infisical:ro
+      - ${CERT_OUTPUT_DIR}:/certs
+    mem_limit: 128M
+    mem_reservation: 64M
+    cpus: 0.5

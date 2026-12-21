@@ -1,0 +1,38 @@
+version: v2
+
+infisical:
+  address: "https://vault.mcb-homelab.com"
+  retry-strategy:
+    max-retries: 3
+    max-delay: "5s"
+    base-delay: "200ms"
+
+auth:
+  type: "universal-auth"
+  config:
+    client-id: "/etc/infisical/client-id"
+    client-secret: "/etc/infisical/client-secret"
+
+certificates:
+  - application-name: "pgbouncer"
+    profile-name: "pgbouncer-server"
+    attributes:
+      common-name: "pgbouncer"
+      alt-names:
+        - "pgbouncer"
+        - "140.245.100.82"
+      ttl: "90d"
+    lifecycle:
+      renew-before-expiry: "30d"
+      status-check-interval: "6h"
+    file-output:
+      private-key:
+        path: "/certs/server.key"
+        permission: "0600"
+      certificate:
+        path: "/certs/server.crt"
+        permission: "0644"
+      chain:
+        path: "/certs/ca.crt"
+        permission: "0644"
+      omit-root: false
