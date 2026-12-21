@@ -18,10 +18,16 @@ certificates:
     profile-name: "pgbouncer-server"
     attributes:
       common-name: "pgbouncer"
-      alt-names:
-        - "pgbouncer"
-        - "140.245.100.82"
+      # SANs are owned by the certificate profile defaults
+      # (DNS pgbouncer + IP 140.245.100.82).
       ttl: "90d"
+      key-algorithm: "RSA_2048"
+      signature-algorithm: "RSA-SHA256"
+      key-usages:
+        - "digital_signature"
+        - "key_encipherment"
+      extended-key-usages:
+        - "server_auth"
     lifecycle:
       renew-before-expiry: "30d"
       status-check-interval: "6h"
@@ -32,7 +38,3 @@ certificates:
       certificate:
         path: "/certs/server.crt"
         permission: "0644"
-      chain:
-        path: "/certs/ca.crt"
-        permission: "0644"
-      omit-root: false
